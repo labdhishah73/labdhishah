@@ -8,11 +8,12 @@ import AppShell from "@/components/AppShell";
 import FloatingCursors from "@/components/FloatingCursors";
 import { PROFILE, PROJECTS } from "@/data/portfolio";
 
-const TYPED_PHRASES = [
-  "MODELS THAT REASON",
-  "SYSTEMS THAT SCALE",
-  "CODE THAT SHIPS",
-  "DATA INTO SIGNAL",
+const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*";
+const HERO_STATES = [
+  { lead: "Systems that", accent: "scale.", sub: "FULL-STACK & DISTRIBUTED" },
+  { lead: "Models that", accent: "reason.", sub: "APPLIED AI & DEEP LEARNING" },
+  { lead: "Vision that", accent: "maps.", sub: "COMPUTER VISION & SPATIAL" },
+  { lead: "Code that", accent: "ships.", sub: "FROM RESEARCH TO PRODUCTION" },
 ];
 
 const HOOD_MODES = [
@@ -43,51 +44,59 @@ const HOOD_MODES = [
 ];
 
 export default function HomePage() {
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [typedText, setTypedText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [stateIdx, setStateIdx] = useState(0);
+  const [scrambledSub, setScrambledSub] = useState(HERO_STATES[0].sub);
   const [hoodIndex, setHoodIndex] = useState(0);
 
-  // Eye-catching typewriter loop
+  // Cycle hero phrase + run character-scramble decode on sub-label
   useEffect(() => {
-    const full = TYPED_PHRASES[phraseIdx];
-    const speed = isDeleting ? 45 : 75;
+    const interval = setInterval(() => {
+      setStateIdx((prev) => (prev + 1) % HERO_STATES.length);
+    }, 3200);
+    return () => clearInterval(interval);
+  }, []);
 
-    const timer = setTimeout(() => {
-      if (!isDeleting && typedText.length < full.length) {
-        setTypedText(full.slice(0, typedText.length + 1));
-      } else if (!isDeleting && typedText.length === full.length) {
-        setTimeout(() => setIsDeleting(true), 1300);
-      } else if (isDeleting && typedText.length > 0) {
-        setTypedText(full.slice(0, typedText.length - 1));
-      } else if (isDeleting && typedText.length === 0) {
-        setIsDeleting(false);
-        setPhraseIdx((prev) => (prev + 1) % TYPED_PHRASES.length);
-      }
-    }, speed);
+  useEffect(() => {
+    const target = HERO_STATES[stateIdx].sub;
+    let frame = 0;
+    const totalFrames = 14;
+    const timer = setInterval(() => {
+      frame++;
+      const progress = frame / totalFrames;
+      const decoded = target
+        .split("")
+        .map((ch, idx) => {
+          if (ch === " " || ch === "&") return ch;
+          if (idx / target.length < progress) return ch;
+          return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        })
+        .join("");
+      setScrambledSub(decoded);
+      if (frame >= totalFrames) clearInterval(timer);
+    }, 32);
+    return () => clearInterval(timer);
+  }, [stateIdx]);
 
-    return () => clearTimeout(timer);
-  }, [typedText, isDeleting, phraseIdx]);
-
+  const activeHero = HERO_STATES[stateIdx];
   const activeHood = HOOD_MODES[hoodIndex];
 
   return (
     <AppShell>
       {/* 1. CLEAN FULL-VIEWPORT OPENING STAGE */}
       <section className="relative min-h-screen flex flex-col justify-between pt-24 pb-8 px-4 sm:px-8 bg-white border-b border-[#473335]/10 overflow-hidden">
-        {/* Floating Cursors flying in to assemble the page */}
-        <FloatingCursors />
+        {/* Top Row: Compact Cursor Toggle */}
+        <div className="max-w-7xl w-full mx-auto flex justify-end relative z-20">
+          <FloatingCursors />
+        </div>
 
-        <div className="max-w-7xl w-full mx-auto flex justify-end relative z-20" />
-
-        {/* Centerpiece Identity + Typing Selection-Handle Headline */}
+        {/* Centerpiece Identity + Architectural Crop-Mark Kinetic Headline */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="max-w-5xl w-full mx-auto flex flex-col items-center text-center my-auto py-12 relative z-20"
         >
-          <div className="flex flex-col items-center gap-1.5 mb-10">
+          <div className="flex flex-col items-center gap-1.5 mb-8">
             <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#548687] font-bold">
               {PROFILE.roleBadge}
             </span>
@@ -96,45 +105,46 @@ export default function HomePage() {
             </span>
           </div>
 
-          {/* Selection-Handle Typing Block */}
-          <div className="w-full max-w-4xl space-y-3">
-            <div className="flex justify-end pr-2 sm:pr-6">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-[#473335]/65">
-                DESIGNING &amp; ENGINEERING
-              </span>
+          {/* Original Architectural Crop-Mark Frame (No Selection Handles) */}
+          <div className="relative px-8 sm:px-14 py-8 sm:py-10">
+            {/* 4 Corner Crop Marks */}
+            <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#B0413E]" />
+            <span className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#B0413E]" />
+            <span className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#548687]" />
+            <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#548687]" />
+
+            <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#473335]/60 mb-4">
+              {scrambledSub}
             </div>
 
-            <div className="relative inline-block px-5 sm:px-10 py-3 bg-[#548687]/10 min-w-[280px] sm:min-w-[540px]">
-              {/* Left Selection Handle */}
-              <motion.span
-                initial={{ scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="absolute -top-6 left-0 bottom-0 w-[2px] bg-[#B0413E] origin-top"
-              >
-                <span className="absolute -top-2 -left-[7px] w-4 h-4 rounded-full bg-[#B0413E]" />
-              </motion.span>
-
-              {/* Right Selection Handle */}
-              <motion.span
-                initial={{ scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="absolute top-0 -bottom-6 right-0 w-[2px] bg-[#B0413E] origin-bottom"
-              >
-                <span className="absolute -bottom-2 -left-[7px] w-4 h-4 rounded-full bg-[#B0413E]" />
-              </motion.span>
-
-              <h1 className="font-sans text-3xl sm:text-6xl md:text-7xl font-medium tracking-tight text-[#473335] leading-none min-h-[1.05em] flex items-center justify-center">
-                <span>{typedText}</span>
-                <span className="inline-block w-[3px] h-[0.9em] bg-[#B0413E] ml-1.5 animate-pulse" />
-              </h1>
-            </div>
-
-            <div className="flex justify-start pl-2 sm:pl-6 pt-2">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-[#473335]/65">
-                UNDER THE HOOD.
+            <motion.h1
+              key={activeHero.lead + activeHero.accent}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+              className="font-sans text-4xl sm:text-7xl md:text-8xl font-bold tracking-tight text-[#473335] leading-none"
+            >
+              {activeHero.lead}{" "}
+              <span className="editorial-italic text-[#B0413E] font-normal">
+                {activeHero.accent}
               </span>
+            </motion.h1>
+
+            {/* Subtle Progress Dots */}
+            <div className="flex items-center justify-center gap-2 mt-6">
+              {HERO_STATES.map((st, idx) => (
+                <button
+                  key={st.sub}
+                  type="button"
+                  onClick={() => setStateIdx(idx)}
+                  aria-label={`Show ${st.lead} ${st.accent}`}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    idx === stateIdx
+                      ? "w-6 bg-[#B0413E]"
+                      : "w-1.5 bg-[#473335]/20 hover:bg-[#473335]/40"
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </motion.div>

@@ -141,7 +141,7 @@ export default function FloatingCursors() {
       <button
         type="button"
         onClick={() => setEnabled((v) => !v)}
-        className="hidden md:inline-flex items-center gap-1.5 font-mono text-[11px] px-3 py-1 rounded-full border border-[#473335]/20 bg-white text-[#473335] hover:border-[#473335]/50 transition-colors cursor-pointer"
+        className="hidden md:inline-flex items-center gap-1.5 self-end w-auto font-mono text-[11px] px-3 py-1 rounded-full border border-[#473335]/20 bg-white text-[#473335] hover:border-[#473335]/50 transition-colors cursor-pointer relative z-20"
       >
         <span
           className={`w-1.5 h-1.5 rounded-full ${
