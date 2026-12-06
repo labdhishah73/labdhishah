@@ -1,0 +1,148 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import AppShell from "@/components/AppShell";
+import { PROJECTS } from "@/data/portfolio";
+
+const DOMAINS = ["All", "CV & Spatial", "Climate ML", "Full-Stack", "DSA & Web"] as const;
+
+export default function WorkPage() {
+  const [filter, setFilter] = useState<(typeof DOMAINS)[number]>("All");
+
+  const visible =
+    filter === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.domain === filter);
+
+  return (
+    <AppShell>
+      {/* Header */}
+      <section className="pt-28 pb-14 px-4 sm:px-8 border-b border-[#473335]/10 bg-white">
+        <div className="max-w-7xl mx-auto space-y-6">
+          <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#473335] text-white inline-block">
+            [L.02/05] · WORK
+          </span>
+          <h1 className="font-sans text-4xl sm:text-6xl font-bold tracking-tight">
+            Systems &amp;{" "}
+            <span className="editorial-italic text-[#B0413E]">Case Studies</span>
+          </h1>
+          <p className="text-[#473335]/75 max-w-2xl text-sm sm:text-base">
+            Applied ML, computer vision, climate research, and full-stack builds
+            from{" "}
+            <a
+              href="https://github.com/labdhishah73"
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-[#B0413E] font-mono font-bold"
+            >
+              github.com/labdhishah73
+            </a>
+            .
+          </p>
+
+          {/* Filter Pills */}
+          <div className="flex flex-wrap gap-2 pt-2">
+            {DOMAINS.map((d) => (
+              <button
+                key={d}
+                type="button"
+                onClick={() => setFilter(d)}
+                className={`px-4 py-2 rounded-full font-mono text-xs border transition-colors cursor-pointer ${
+                  filter === d
+                    ? "bg-[#B0413E] text-white border-[#B0413E] font-medium"
+                    : "bg-[#fafafa] text-[#473335] border-[#473335]/15 hover:border-[#473335]/50"
+                }`}
+              >
+                {d}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Study Cards */}
+      <section className="bg-[#fafafa] py-16 px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {visible.map((proj) => (
+            <motion.article
+              key={proj.id}
+              layout
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-white border border-[#473335]/15 rounded-xl flex flex-col justify-between overflow-hidden hover:border-[#473335]/40 transition-colors"
+            >
+              <div>
+                <div
+                  className="p-6 text-white"
+                  style={{ backgroundColor: proj.accent }}
+                >
+                  <div className="flex items-center justify-between font-mono text-xs mb-4">
+                    <span className="px-2.5 py-0.5 rounded-full bg-black/25">
+                      ({proj.index}) · {proj.domain}
+                    </span>
+                    <span className="opacity-90">{proj.year}</span>
+                  </div>
+                  <h2 className="font-sans text-2xl sm:text-3xl font-bold">
+                    {proj.title}
+                  </h2>
+                  <p className="font-mono text-xs opacity-90 mt-1.5">
+                    {proj.tagline}
+                  </p>
+                </div>
+
+                <div className="p-6 space-y-5">
+                  <p className="text-sm sm:text-base text-[#473335]/85 leading-relaxed">
+                    {proj.description}
+                  </p>
+
+                  <div className="space-y-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#473335]/60 block font-bold">
+                      Architecture &amp; Pipeline
+                    </span>
+                    <ul className="space-y-1.5">
+                      {proj.architecture.map((step) => (
+                        <li
+                          key={step}
+                          className="font-mono text-xs text-[#473335] bg-[#fafafa] border border-[#473335]/10 rounded-lg px-3 py-2"
+                        >
+                          → {step}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {proj.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-full font-mono text-[11px] border border-[#473335]/15 bg-white"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="px-6 py-4 bg-[#fafafa] border-t border-[#473335]/10 flex items-center justify-between gap-4">
+                <span className="font-mono text-xs text-[#473335]/75">
+                  {proj.metrics}
+                </span>
+                <a
+                  href={proj.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#473335] text-white font-mono text-xs font-medium hover:bg-[#B0413E] transition-colors shrink-0"
+                >
+                  GitHub <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </section>
+    </AppShell>
+  );
+}

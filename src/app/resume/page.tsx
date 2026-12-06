@@ -1,0 +1,110 @@
+"use client";
+
+import { Printer, ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import AppShell from "@/components/AppShell";
+import { PROFILE, PROJECTS, SKILL_GROUPS } from "@/data/portfolio";
+
+export default function ResumePage() {
+  return (
+    <AppShell>
+      <section className="pt-28 pb-16 px-4 sm:px-8 bg-[#fafafa]">
+        <div className="max-w-4xl mx-auto space-y-6">
+          <div className="no-print flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-medium hover:text-[#B0413E]"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" /> Back to About
+            </Link>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B0413E] text-white font-mono text-xs font-medium uppercase hover:bg-[#473335] transition-colors cursor-pointer"
+            >
+              <Printer className="w-4 h-4" />
+              Print / Save as PDF
+            </button>
+          </div>
+
+          <div className="bg-white border border-[#473335]/15 rounded-xl p-8 sm:p-12 space-y-8">
+            <header className="border-b border-[#473335]/15 pb-6 space-y-2">
+              <h1 className="font-sans text-4xl font-bold tracking-tight">
+                {PROFILE.name}
+              </h1>
+              <p className="font-mono text-xs text-[#B0413E] font-bold">
+                Target Roles: {PROFILE.targetRoles.join(" · ")} Internships
+              </p>
+              <p className="font-mono text-xs text-[#473335]/75">
+                {PROFILE.location} · {PROFILE.email} · github.com/labdhishah73 ·
+                linkedin.com/in/labdhi--shah
+              </p>
+            </header>
+
+            <section className="space-y-2">
+              <h2 className="font-mono text-xs uppercase font-bold text-[#548687]">
+                Summary
+              </h2>
+              <p className="text-sm leading-relaxed">{PROFILE.heroBio}</p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="font-mono text-xs uppercase font-bold text-[#548687]">
+                Selected Projects
+              </h2>
+              <div className="space-y-4">
+                {PROJECTS.slice(0, 6).map((p) => (
+                  <div key={p.id} className="space-y-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-sans font-bold text-base">
+                        {p.title}
+                      </h3>
+                      <span className="font-mono text-[11px] text-[#473335]/65">
+                        {p.year}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#473335]/85">
+                      {p.description}
+                    </p>
+                    <p className="font-mono text-[11px] text-[#B0413E]">
+                      {p.stack.join(" · ")}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="font-mono text-xs uppercase font-bold text-[#548687]">
+                Technical Skills
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+                {SKILL_GROUPS.map((g) => (
+                  <div key={g.title}>
+                    <span className="font-bold">{g.title}: </span>
+                    <span className="text-[#473335]/80">
+                      {g.items.join(", ")}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="space-y-1">
+              <h2 className="font-mono text-xs uppercase font-bold text-[#548687]">
+                Education
+              </h2>
+              <p className="font-sans font-bold text-sm">
+                MIT World Peace University (MIT-WPU), Pune (2025 to 2029)
+              </p>
+              <p className="text-xs text-[#473335]/80">
+                BTech, Computer Science and Engineering (AI &amp; Data Science)
+                · Coursework: Data Structures, OOP, DBMS, Operating Systems
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </AppShell>
+  );
+}
