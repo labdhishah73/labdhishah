@@ -399,7 +399,7 @@ export default function LabPage() {
   return (
     <AppShell>
       {/* Header */}
-      <section className="pt-28 pb-14 px-4 sm:px-8 border-b border-[#473335]/10 bg-white">
+      <section className="pt-28 pb-14 px-4 sm:px-8 border-b border-[#473335]/10 dark:border-white/10 bg-white dark:bg-[#0e0c0d]">
         <div className="max-w-7xl mx-auto space-y-4">
           <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#473335] text-white inline-block">
             [L.04/05] · LAB
@@ -408,7 +408,7 @@ export default function LabPage() {
             Interactive{" "}
             <span className="editorial-italic text-[#B0413E]">Playground</span>.
           </h1>
-          <p className="text-[#473335]/75 max-w-2xl text-sm sm:text-base">
+          <p className="text-[#473335]/75 dark:text-[#f5efe6]/75 max-w-2xl text-sm sm:text-base">
             All 10 algorithms from my Algorithm-Visualizer repository (6 sorting,
             4 pathfinding) plus the VibePune H3 weight simulator.
           </p>
@@ -416,11 +416,11 @@ export default function LabPage() {
       </section>
 
       {/* Lab Grid */}
-      <section className="bg-[#fafafa] py-16 px-4 sm:px-8">
+      <section className="bg-[#fafafa] dark:bg-[#141112] py-16 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Algorithm Visualizer (7 cols) */}
-          <div className="lg:col-span-7 bg-white border border-[#473335]/15 rounded-xl p-6 sm:p-8 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#473335]/10 pb-4">
+          <div className="lg:col-span-7 bg-white dark:bg-[#171415] border border-[#473335]/15 dark:border-white/15 rounded-xl p-6 sm:p-8 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#473335]/10 dark:border-white/10 pb-4">
               <div>
                 <span className="font-mono text-[11px] text-[#548687] font-bold uppercase">
                   Experiment 01 · Algorithm-Visualizer
@@ -430,14 +430,14 @@ export default function LabPage() {
                 </h2>
               </div>
 
-              <div className="flex rounded-full bg-[#fafafa] border border-[#473335]/15 p-1 font-mono text-xs">
+              <div className="flex rounded-full bg-[#fafafa] dark:bg-[#0e0c0d] border border-[#473335]/15 dark:border-white/15 p-1 font-mono text-xs">
                 <button
                   type="button"
                   onClick={() => setVizTab("sorting")}
                   className={`px-3.5 py-1 rounded-full cursor-pointer transition-colors ${
                     vizTab === "sorting"
                       ? "bg-[#473335] text-white font-medium"
-                      : "text-[#473335]"
+                      : "text-[#473335] dark:text-[#f5efe6]"
                   }`}
                 >
                   Sorting (6)
@@ -448,7 +448,7 @@ export default function LabPage() {
                   className={`px-3.5 py-1 rounded-full cursor-pointer transition-colors ${
                     vizTab === "pathfinding"
                       ? "bg-[#473335] text-white font-medium"
-                      : "text-[#473335]"
+                      : "text-[#473335] dark:text-[#f5efe6]"
                   }`}
                 >
                   Pathfinding (4)
@@ -653,8 +653,8 @@ export default function LabPage() {
           </div>
 
           {/* Experiment 02: VibePune (5 cols) */}
-          <div className="lg:col-span-5 bg-white border border-[#473335]/15 rounded-xl p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-[#473335]/10 pb-4">
+          <div className="lg:col-span-5 bg-white dark:bg-[#171415] border border-[#473335]/15 dark:border-white/15 rounded-xl p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-[#473335]/10 dark:border-white/10 pb-4">
               <div>
                 <span className="font-mono text-[11px] text-[#B0413E] font-bold uppercase">
                   Experiment 02 · VibePune
@@ -734,7 +734,7 @@ export default function LabPage() {
               {ranked.map((item, idx) => (
                 <div
                   key={item.name}
-                  className="flex items-center justify-between px-4 py-2.5 rounded-lg border border-[#473335]/15 bg-[#fafafa]"
+                  className="flex items-center justify-between px-4 py-2.5 rounded-lg border border-[#473335]/15 dark:border-white/15 bg-[#fafafa] dark:bg-[#0e0c0d]"
                 >
                   <div className="flex items-center gap-3">
                     <span className="font-mono text-xs font-bold text-[#B0413E]">

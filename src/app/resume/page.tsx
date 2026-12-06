@@ -8,7 +8,7 @@ import { PROFILE, PROJECTS, SKILL_GROUPS } from "@/data/portfolio";
 export default function ResumePage() {
   return (
     <AppShell>
-      <section className="pt-28 pb-16 px-4 sm:px-8 bg-[#fafafa]">
+      <section className="pt-28 pb-16 px-4 sm:px-8 bg-[#fafafa] dark:bg-[#141112]">
         <div className="max-w-4xl mx-auto space-y-6">
           <div className="no-print flex flex-wrap items-center justify-between gap-4">
             <Link
@@ -27,15 +27,15 @@ export default function ResumePage() {
             </button>
           </div>
 
-          <div className="bg-white border border-[#473335]/15 rounded-xl p-8 sm:p-12 space-y-8">
-            <header className="border-b border-[#473335]/15 pb-6 space-y-2">
+          <div className="bg-white dark:bg-[#171415] border border-[#473335]/15 dark:border-white/15 rounded-xl p-8 sm:p-12 space-y-8">
+            <header className="border-b border-[#473335]/15 dark:border-white/15 pb-6 space-y-2">
               <h1 className="font-sans text-4xl font-bold tracking-tight">
                 {PROFILE.name}
               </h1>
               <p className="font-mono text-xs text-[#B0413E] font-bold">
                 Target Roles: {PROFILE.targetRoles.join(" · ")} Internships
               </p>
-              <p className="font-mono text-xs text-[#473335]/75">
+              <p className="font-mono text-xs text-[#473335]/75 dark:text-[#f5efe6]/75">
                 {PROFILE.location} · {PROFILE.email} · github.com/labdhishah73 ·
                 linkedin.com/in/labdhi--shah
               </p>

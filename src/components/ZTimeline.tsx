@@ -96,7 +96,7 @@ function ZEventCard({
         transform: `translate3d(${xOffset}, ${yOffset}, ${z}px)`,
         zIndex: Math.round(1000 + z),
       }}
-      className="absolute w-[86vw] sm:w-[390px] bg-white border border-[#473335]/20 shadow-xl p-6 pointer-events-auto"
+      className="absolute w-[86vw] sm:w-[390px] bg-white dark:bg-[#171415] border border-[#473335]/20 dark:border-white/15 shadow-xl p-6 pointer-events-auto"
     >
       {/* Card-corner tech sticker */}
       <div
@@ -107,7 +107,7 @@ function ZEventCard({
         {entry.tags[0]}
       </div>
 
-      <div className="flex items-center justify-between font-mono text-[11px] text-[#473335]/60 border-b border-[#473335]/10 pb-2.5 mb-3">
+      <div className="flex items-center justify-between font-mono text-[11px] text-[#473335]/60 dark:text-[#f5efe6]/60 border-b border-[#473335]/10 dark:border-white/10 pb-2.5 mb-3">
         <span>
           <span className="text-[#B0413E] font-bold">{entry.year}</span> //{" "}
           {entry.period}
@@ -115,26 +115,26 @@ function ZEventCard({
         <span>// 0{index + 1}</span>
       </div>
 
-      <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#473335] leading-snug">
+      <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#473335] dark:text-[#f5efe6] leading-snug">
         {entry.title}
       </h3>
       <p className="font-mono text-[11px] text-[#548687] font-medium mt-1">
         {entry.org}
       </p>
 
-      <p className="text-xs sm:text-sm text-[#473335]/80 mt-3 leading-relaxed">
+      <p className="text-xs sm:text-sm text-[#473335]/80 dark:text-[#f5efe6]/80 mt-3 leading-relaxed">
         {entry.summary}
       </p>
 
-      <div className="mt-4 pt-3 border-t border-[#473335]/10 flex items-center justify-between gap-2">
-        <span className="font-sans text-lg font-bold text-[#473335]">
+      <div className="mt-4 pt-3 border-t border-[#473335]/10 dark:border-white/10 flex items-center justify-between gap-2">
+        <span className="font-sans text-lg font-bold text-[#473335] dark:text-[#f5efe6]">
           {entry.metric}
         </span>
         <div className="flex flex-wrap gap-1 justify-end">
           {entry.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 font-mono text-[10px] bg-[#fafafa] border border-[#473335]/15 text-[#473335]"
+              className="px-2 py-0.5 font-mono text-[10px] bg-[#fafafa] dark:bg-[#0e0c0d] border border-[#473335]/15 dark:border-white/15 text-[#473335] dark:text-[#f5efe6]"
             >
               {tag}
             </span>
@@ -170,10 +170,10 @@ export default function ZTimeline() {
   const activeEntry = TIMELINE[activeIndex];
 
   return (
-    <div ref={containerRef} className="relative h-[520vh] bg-white">
+    <div ref={containerRef} className="relative h-[520vh] bg-white dark:bg-[#0e0c0d]">
       <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-between px-4 sm:px-8 pt-24 pb-8">
         {/* Top HUD */}
-        <div className="max-w-7xl w-full mx-auto flex items-center justify-between font-mono text-[11px] text-[#473335]/60">
+        <div className="max-w-7xl w-full mx-auto flex items-center justify-between font-mono text-[11px] text-[#473335]/60 dark:text-[#f5efe6]/60">
           <span>
             [L.03/05] <span className="mx-2 text-[#473335]/25">————</span> &gt; TIMELINE
           </span>
@@ -206,10 +206,10 @@ export default function ZTimeline() {
 
           {/* Giant Center Year */}
           <div className="select-none pointer-events-none text-center">
-            <div className="font-sans text-[24vw] sm:text-[17vw] font-bold tracking-tighter leading-none text-[#473335]/10">
+            <div className="font-sans text-[24vw] sm:text-[17vw] font-bold tracking-tighter leading-none text-[#473335]/10 dark:text-[#f5efe6]/10">
               {activeEntry.year}
             </div>
-            <div className="font-mono text-[11px] text-[#473335]/45 tracking-widest mt-1">
+            <div className="font-mono text-[11px] text-[#473335]/45 dark:text-[#f5efe6]/45 tracking-widest mt-1">
               [{activeEntry.year}] // MILESTONE 0{activeIndex + 1}
             </div>
           </div>

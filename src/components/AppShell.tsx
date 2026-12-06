@@ -10,6 +10,29 @@ import { PROFILE } from "@/data/portfolio";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("labdhi-theme");
+    if (saved === "dark") {
+      setDarkMode(true);
+      document.documentElement.classList.add("dark");
+    }
+  }, []);
+
+  const toggleDark = () => {
+    setDarkMode((prev) => {
+      const next = !prev;
+      if (next) {
+        document.documentElement.classList.add("dark");
+        localStorage.setItem("labdhi-theme", "dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+        localStorage.setItem("labdhi-theme", "light");
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -23,8 +46,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#473335]">
-      <FloatingNav onOpenPalette={() => setPaletteOpen(true)} />
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#0e0c0d] text-[#473335] dark:text-[#f5efe6] transition-colors">
+      <FloatingNav
+        onOpenPalette={() => setPaletteOpen(true)}
+        darkMode={darkMode}
+        onToggleDark={toggleDark}
+      />
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
@@ -33,13 +60,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-[#473335]/15 bg-[#fafafa] text-[#473335] px-4 sm:px-8 py-12">
+      <footer className="border-t border-[#473335]/15 dark:border-white/10 bg-[#fafafa] dark:bg-[#141112] text-[#473335] dark:text-[#f5efe6] px-4 sm:px-8 py-12">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-8">
           <div>
             <div className="font-sans text-4xl sm:text-5xl font-bold tracking-tight">
               {PROFILE.footerBrand}
             </div>
-            <p className="font-mono text-xs text-[#473335]/70 mt-2">
+            <p className="font-mono text-xs text-[#473335]/70 dark:text-[#f5efe6]/65 mt-2">
               {PROFILE.name} · {PROFILE.location} · {PROFILE.email}
             </p>
             <p className="font-mono text-[11px] text-[#548687] mt-1">

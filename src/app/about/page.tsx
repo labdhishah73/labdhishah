@@ -10,7 +10,7 @@ export default function AboutPage() {
   return (
     <AppShell>
       {/* Header */}
-      <section className="pt-28 pb-12 px-4 sm:px-8 border-b border-[#473335]/10 bg-white">
+      <section className="pt-28 pb-12 px-4 sm:px-8 border-b border-[#473335]/10 dark:border-white/10 bg-white dark:bg-[#0e0c0d]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-4">
             <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#473335] text-white inline-block">
@@ -22,7 +22,7 @@ export default function AboutPage() {
                 Scroll straight through it.
               </span>
             </h1>
-            <p className="text-[#473335]/75 max-w-2xl text-sm sm:text-base leading-relaxed">
+            <p className="text-[#473335]/75 dark:text-[#f5efe6]/75 max-w-2xl text-sm sm:text-base leading-relaxed">
               {PROFILE.heroBio}
             </p>
           </div>
@@ -42,14 +42,14 @@ export default function AboutPage() {
       <ZTimeline />
 
       {/* Technical Stack */}
-      <section className="bg-[#fafafa] border-t border-[#473335]/10 py-16 px-4 sm:px-8">
+      <section className="bg-[#fafafa] dark:bg-[#141112] border-t border-[#473335]/10 dark:border-white/10 py-16 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-sans text-3xl font-bold tracking-tight">
               Technical{" "}
               <span className="editorial-italic text-[#548687]">Stack</span>
             </h2>
-            <span className="font-mono text-xs text-[#473335]/70">
+            <span className="font-mono text-xs text-[#473335]/70 dark:text-[#f5efe6]/70">
               Target Roles: {PROFILE.targetRoles.join(" · ")}
             </span>
           </div>
@@ -64,7 +64,7 @@ export default function AboutPage() {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="px-2.5 py-1 rounded-full font-mono text-xs border border-[#473335]/15 bg-[#fafafa]"
+                      className="px-2.5 py-1 rounded-full font-mono text-xs border border-[#473335]/15 dark:border-white/15 bg-[#fafafa] dark:bg-[#0e0c0d]"
                     >
                       {item}
                     </span>

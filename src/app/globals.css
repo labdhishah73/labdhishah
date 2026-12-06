@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -16,6 +18,12 @@
   --sandy: #FCAA67;
 }
 
+html.dark {
+  --bg: #0e0c0d;
+  --surface: #171415;
+  --mocha: #f5efe6;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -25,6 +33,7 @@ body {
   color: var(--mocha);
   font-family: var(--font-body);
   overflow-x: clip;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Oreo Cat Mode paw cursor */
@@ -37,6 +46,11 @@ body.oreo-cat-mode * {
 .hairline-card {
   background-color: #ffffff;
   border: 1px solid rgba(71, 51, 53, 0.16);
+}
+
+html.dark .hairline-card {
+  background-color: #171415;
+  border: 1px solid rgba(245, 239, 230, 0.14);
 }
 
 /* Editorial italic emphasis */

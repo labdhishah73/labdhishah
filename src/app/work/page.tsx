@@ -19,7 +19,7 @@ export default function WorkPage() {
   return (
     <AppShell>
       {/* Header */}
-      <section className="pt-28 pb-14 px-4 sm:px-8 border-b border-[#473335]/10 bg-white">
+      <section className="pt-28 pb-14 px-4 sm:px-8 border-b border-[#473335]/10 dark:border-white/10 bg-white dark:bg-[#0e0c0d]">
         <div className="max-w-7xl mx-auto space-y-6">
           <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#473335] text-white inline-block">
             [L.02/05] · WORK
@@ -28,7 +28,7 @@ export default function WorkPage() {
             Systems &amp;{" "}
             <span className="editorial-italic text-[#B0413E]">Case Studies</span>
           </h1>
-          <p className="text-[#473335]/75 max-w-2xl text-sm sm:text-base">
+          <p className="text-[#473335]/75 dark:text-[#f5efe6]/75 max-w-2xl text-sm sm:text-base">
             Applied ML, computer vision, climate research, and full-stack builds
             from{" "}
             <a
@@ -52,7 +52,7 @@ export default function WorkPage() {
                 className={`px-4 py-2 rounded-full font-mono text-xs border transition-colors cursor-pointer ${
                   filter === d
                     ? "bg-[#B0413E] text-white border-[#B0413E] font-medium"
-                    : "bg-[#fafafa] text-[#473335] border-[#473335]/15 hover:border-[#473335]/50"
+                    : "bg-[#fafafa] dark:bg-[#171415] text-[#473335] dark:text-[#f5efe6] border-[#473335]/15 dark:border-white/15 hover:border-[#473335]/50 dark:hover:border-white/40"
                 }`}
               >
                 {d}
@@ -63,7 +63,7 @@ export default function WorkPage() {
       </section>
 
       {/* Case Study Cards */}
-      <section className="bg-[#fafafa] py-16 px-4 sm:px-8">
+      <section className="bg-[#fafafa] dark:bg-[#141112] py-16 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
           {visible.map((proj) => (
             <motion.article
@@ -71,7 +71,7 @@ export default function WorkPage() {
               layout
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white border border-[#473335]/15 rounded-xl flex flex-col justify-between overflow-hidden hover:border-[#473335]/40 transition-colors"
+              className="bg-white dark:bg-[#171415] border border-[#473335]/15 dark:border-white/15 rounded-xl flex flex-col justify-between overflow-hidden hover:border-[#473335]/40 dark:hover:border-white/40 transition-colors"
             >
               <div>
                 <div
@@ -93,19 +93,19 @@ export default function WorkPage() {
                 </div>
 
                 <div className="p-6 space-y-5">
-                  <p className="text-sm sm:text-base text-[#473335]/85 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#473335]/85 dark:text-[#f5efe6]/85 leading-relaxed">
                     {proj.description}
                   </p>
 
                   <div className="space-y-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#473335]/60 block font-bold">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#473335]/60 dark:text-[#f5efe6]/60 block font-bold">
                       Architecture &amp; Pipeline
                     </span>
                     <ul className="space-y-1.5">
                       {proj.architecture.map((step) => (
                         <li
                           key={step}
-                          className="font-mono text-xs text-[#473335] bg-[#fafafa] border border-[#473335]/10 rounded-lg px-3 py-2"
+                          className="font-mono text-xs text-[#473335] dark:text-[#f5efe6] bg-[#fafafa] dark:bg-[#0e0c0d] border border-[#473335]/10 dark:border-white/10 rounded-lg px-3 py-2"
                         >
                           → {step}
                         </li>
@@ -117,7 +117,7 @@ export default function WorkPage() {
                     {proj.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-full font-mono text-[11px] border border-[#473335]/15 bg-white"
+                        className="px-2.5 py-1 rounded-full font-mono text-[11px] border border-[#473335]/15 dark:border-white/15 bg-white dark:bg-[#0e0c0d]"
                       >
                         {tech}
                       </span>
@@ -126,8 +126,8 @@ export default function WorkPage() {
                 </div>
               </div>
 
-              <div className="px-6 py-4 bg-[#fafafa] border-t border-[#473335]/10 flex items-center justify-between gap-4">
-                <span className="font-mono text-xs text-[#473335]/75">
+              <div className="px-6 py-4 bg-[#fafafa] dark:bg-[#0e0c0d] border-t border-[#473335]/10 dark:border-white/10 flex items-center justify-between gap-4">
+                <span className="font-mono text-xs text-[#473335]/75 dark:text-[#f5efe6]/75">
                   {proj.metrics}
                 </span>
                 <a

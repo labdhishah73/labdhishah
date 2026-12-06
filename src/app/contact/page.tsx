@@ -50,7 +50,7 @@ export default function ContactPage() {
   return (
     <AppShell>
       {/* Header */}
-      <section className="pt-28 pb-14 px-4 sm:px-8 border-b border-[#473335]/10 bg-white">
+      <section className="pt-28 pb-14 px-4 sm:px-8 border-b border-[#473335]/10 dark:border-white/10 bg-white dark:bg-[#0e0c0d]">
         <div className="max-w-7xl mx-auto space-y-4">
           <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#473335] text-white inline-block">
             [L.05/05] · CONTACT
@@ -59,14 +59,14 @@ export default function ContactPage() {
             Let&apos;s build something{" "}
             <span className="editorial-italic text-[#B0413E]">meaningful</span>.
           </h1>
-          <p className="text-[#473335]/75 max-w-2xl text-sm sm:text-base">
+          <p className="text-[#473335]/75 dark:text-[#f5efe6]/75 max-w-2xl text-sm sm:text-base">
             {PROFILE.availability}, based in {PROFILE.location}.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             {PROFILE.targetRoles.map((role) => (
               <span
                 key={role}
-                className="px-3 py-1 rounded-full font-mono text-xs font-medium bg-[#FCAA67]/25 text-[#473335] border border-[#FCAA67]/60"
+                className="px-3 py-1 rounded-full font-mono text-xs font-medium bg-[#FCAA67]/25 text-[#473335] dark:text-[#f5efe6] border border-[#FCAA67]/60"
               >
                 {role}
               </span>
@@ -76,16 +76,16 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Grid */}
-      <section className="bg-[#fafafa] py-16 px-4 sm:px-8">
+      <section className="bg-[#fafafa] dark:bg-[#141112] py-16 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left: Info Cards */}
           <div className="lg:col-span-5 space-y-5">
             <button
               type="button"
               onClick={copyEmail}
-              className="w-full bg-white border border-[#473335]/15 rounded-xl p-6 text-left hover:border-[#473335]/50 transition-colors cursor-pointer"
+              className="w-full bg-white dark:bg-[#171415] border border-[#473335]/15 dark:border-white/15 rounded-xl p-6 text-left hover:border-[#473335]/50 dark:hover:border-white/40 transition-colors cursor-pointer"
             >
-              <div className="flex items-center justify-between font-mono text-xs text-[#473335]/60 mb-2">
+              <div className="flex items-center justify-between font-mono text-xs text-[#473335]/60 dark:text-[#f5efe6]/60 mb-2">
                 <span>DIRECT EMAIL</span>
                 {copied ? (
                   <span className="flex items-center gap-1 text-[#B0413E] font-bold">
@@ -126,11 +126,11 @@ export default function ContactPage() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="bg-white border border-[#473335]/15 rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-[#B0413E] transition-colors"
+                    className="bg-white dark:bg-[#171415] border border-[#473335]/15 dark:border-white/15 rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-[#B0413E] transition-colors"
                   >
-                    <div className="flex items-center justify-between font-mono text-xs text-[#473335]/65">
+                    <div className="flex items-center justify-between font-mono text-xs text-[#473335]/65 dark:text-[#f5efe6]/65">
                       <span>{s.label}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#473335]" />
+                      <ArrowUpRight className="w-4 h-4 text-[#473335] dark:text-[#f5efe6]" />
                     </div>
                     <span className="font-mono text-xs font-bold truncate">
                       {s.handle}
@@ -158,14 +158,14 @@ export default function ContactPage() {
           {/* Right: Direct Note Form */}
           <form
             onSubmit={handleSubmit}
-            className="lg:col-span-7 bg-white border border-[#473335]/15 rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6"
+            className="lg:col-span-7 bg-white dark:bg-[#171415] border border-[#473335]/15 dark:border-white/15 rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6"
           >
             <div className="space-y-5">
               <h2 className="font-sans text-2xl font-bold">Send a note</h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="font-mono text-[11px] uppercase text-[#473335]/65 block mb-1">
+                  <label className="font-mono text-[11px] uppercase text-[#473335]/65 dark:text-[#f5efe6]/65 block mb-1">
                     Name
                   </label>
                   <input
@@ -173,11 +173,11 @@ export default function ContactPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full py-2 bg-transparent border-b border-[#473335]/20 focus:border-[#473335] outline-none text-sm"
+                    className="w-full py-2 bg-transparent border-b border-[#473335]/20 dark:border-white/20 focus:border-[#473335] dark:focus:border-white outline-none text-sm"
                   />
                 </div>
                 <div>
-                  <label className="font-mono text-[11px] uppercase text-[#473335]/65 block mb-1">
+                  <label className="font-mono text-[11px] uppercase text-[#473335]/65 dark:text-[#f5efe6]/65 block mb-1">
                     Email
                   </label>
                   <input
@@ -186,13 +186,13 @@ export default function ContactPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full py-2 bg-transparent border-b border-[#473335]/20 focus:border-[#473335] outline-none text-sm"
+                    className="w-full py-2 bg-transparent border-b border-[#473335]/20 dark:border-white/20 focus:border-[#473335] dark:focus:border-white outline-none text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="font-mono text-[11px] uppercase text-[#473335]/65 block mb-1">
+                <label className="font-mono text-[11px] uppercase text-[#473335]/65 dark:text-[#f5efe6]/65 block mb-1">
                   Message
                 </label>
                 <textarea
@@ -201,7 +201,7 @@ export default function ContactPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Internship opportunity (Full-Stack / AI / ML / DL), research collaboration, or project idea..."
-                  className="w-full py-2 bg-transparent border-b border-[#473335]/20 focus:border-[#473335] outline-none text-sm resize-none"
+                  className="w-full py-2 bg-transparent border-b border-[#473335]/20 dark:border-white/20 focus:border-[#473335] dark:focus:border-white outline-none text-sm resize-none"
                 />
               </div>
             </div>
