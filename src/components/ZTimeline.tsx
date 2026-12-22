@@ -1,37 +1,44 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useMotionValueEvent, useScroll } from "framer-motion";
+import { useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { TIMELINE, TimelineEntry } from "@/data/portfolio";
+import { StickerArt } from "@/components/StickerTrail";
 
 interface StickerSpec {
   id: string;
-  label: string;
-  bg: string;
-  fg: string;
+  logoIndex: number;
   x: string;
   y: string;
   zBase: number;
   rot: number;
-  icon: "py" | "term" | "bolt" | "git" | "node" | "react" | "chip" | "db";
 }
 
 const STICKERS: StickerSpec[] = [
-  { id: "s1", label: "Python", bg: "#548687", fg: "#ffffff", x: "18%", y: "26%", zBase: -450, rot: -10, icon: "py" },
-  { id: "s2", label: ">_", bg: "#473335", fg: "#FCAA67", x: "80%", y: "24%", zBase: -950, rot: 12, icon: "term" },
-  { id: "s3", label: "ML", bg: "#FCAA67", fg: "#473335", x: "14%", y: "70%", zBase: -1500, rot: -8, icon: "bolt" },
-  { id: "s4", label: "Git", bg: "#B0413E", fg: "#ffffff", x: "84%", y: "68%", zBase: -2100, rot: 9, icon: "git" },
-  { id: "s5", label: "CV", bg: "#548687", fg: "#ffffff", x: "22%", y: "28%", zBase: -2750, rot: -12, icon: "node" },
-  { id: "s6", label: "React", bg: "#473335", fg: "#ffffff", x: "78%", y: "28%", zBase: -3400, rot: 11, icon: "react" },
-  { id: "s7", label: "DL", bg: "#B0413E", fg: "#ffffff", x: "16%", y: "68%", zBase: -4100, rot: -7, icon: "chip" },
-  { id: "s8", label: "SQL", bg: "#FCAA67", fg: "#473335", x: "82%", y: "66%", zBase: -4800, rot: 8, icon: "db" },
+  { id: "s1", logoIndex: 0, x: "16%", y: "24%", zBase: -320, rot: -12 },
+  { id: "s2", logoIndex: 1, x: "82%", y: "22%", zBase: -620, rot: 14 },
+  { id: "s3", logoIndex: 2, x: "14%", y: "72%", zBase: -950, rot: -9 },
+  { id: "s4", logoIndex: 3, x: "85%", y: "68%", zBase: -1280, rot: 11 },
+  { id: "s5", logoIndex: 4, x: "20%", y: "28%", zBase: -1650, rot: -14 },
+  { id: "s6", logoIndex: 5, x: "79%", y: "25%", zBase: -2050, rot: 10 },
+  { id: "s7", logoIndex: 6, x: "15%", y: "66%", zBase: -2450, rot: -8 },
+  { id: "s8", logoIndex: 7, x: "83%", y: "70%", zBase: -2850, rot: 12 },
+  { id: "s9", logoIndex: 8, x: "18%", y: "25%", zBase: -3250, rot: -11 },
+  { id: "s10", logoIndex: 9, x: "80%", y: "26%", zBase: -3650, rot: 9 },
+  { id: "s11", logoIndex: 10, x: "14%", y: "70%", zBase: -4050, rot: -13 },
+  { id: "s12", logoIndex: 11, x: "84%", y: "66%", zBase: -4450, rot: 12 },
+  { id: "s13", logoIndex: 12, x: "21%", y: "26%", zBase: -4850, rot: -10 },
+  { id: "s14", logoIndex: 13, x: "78%", y: "24%", zBase: -5250, rot: 15 },
+  { id: "s15", logoIndex: 0, x: "16%", y: "68%", zBase: -5650, rot: -9 },
+  { id: "s16", logoIndex: 3, x: "82%", y: "68%", zBase: -6050, rot: 11 },
+  { id: "s17", logoIndex: 1, x: "19%", y: "27%", zBase: -6450, rot: -12 },
+  { id: "s18", logoIndex: 6, x: "81%", y: "25%", zBase: -6850, rot: 10 },
 ];
 
 function StickerBadge({ spec, z }: { spec: StickerSpec; z: number }) {
-  // Visible smoothly between Z = -2200 and +320
   let opacity = 0;
-  if (z > -2200 && z <= -1200) {
-    opacity = (z + 2200) / 1000;
+  if (z > -2400 && z <= -1200) {
+    opacity = (z + 2400) / 1200;
   } else if (z > -1200 && z <= 180) {
     opacity = 1;
   } else if (z > 180 && z <= 380) {
@@ -47,16 +54,12 @@ function StickerBadge({ spec, z }: { spec: StickerSpec; z: number }) {
         top: spec.y,
         opacity,
         transform: `translate3d(-50%, -50%, ${z}px) rotate(${spec.rot}deg)`,
+        filter:
+          "drop-shadow(0 0 2.5px #ffffff) drop-shadow(0 10px 18px rgba(0,0,0,0.2))",
       }}
       className="absolute pointer-events-none select-none"
     >
-      <div
-        style={{ backgroundColor: spec.bg, color: spec.fg }}
-        className="px-3 py-2 rounded-xl border-2 border-white shadow-[0_6px_18px_rgba(71,51,53,0.22)] font-mono text-xs font-bold flex items-center gap-1.5"
-      >
-        <span className="w-2 h-2 rounded-full bg-white/80" />
-        <span>{spec.label}</span>
-      </div>
+      <StickerArt index={spec.logoIndex} sizeClass="w-14 h-14" />
     </div>
   );
 }
@@ -70,8 +73,6 @@ function ZEventCard({
   index: number;
   z: number;
 }) {
-  // Give each card a clean solo window:
-  // Enters -1400 -> -350, holds -350 -> +120, exits +120 -> +320
   let opacity = 0;
   if (z > -1400 && z <= -350) {
     opacity = (z + 1400) / 1050;
@@ -98,13 +99,15 @@ function ZEventCard({
       }}
       className="absolute w-[86vw] sm:w-[390px] bg-white dark:bg-[#171415] border border-[#473335]/20 dark:border-white/15 shadow-xl p-6 pointer-events-auto"
     >
-      {/* Card-corner tech sticker */}
+      {/* Card-corner designer logo sticker */}
       <div
-        className={`absolute -top-3 -right-3 px-2.5 py-1 rounded-lg border-2 border-white shadow-md font-mono text-[10px] font-bold text-white rotate-6 ${
-          index % 2 === 0 ? "bg-[#B0413E]" : "bg-[#548687]"
-        }`}
+        style={{
+          filter:
+            "drop-shadow(0 0 2px #ffffff) drop-shadow(0 6px 12px rgba(0,0,0,0.18))",
+        }}
+        className="absolute -top-5 -right-5 rotate-12 pointer-events-none"
       >
-        {entry.tags[0]}
+        <StickerArt index={index} sizeClass="w-11 h-11" />
       </div>
 
       <div className="flex items-center justify-between font-mono text-[11px] text-[#473335]/60 dark:text-[#f5efe6]/60 border-b border-[#473335]/10 dark:border-white/10 pb-2.5 mb-3">
@@ -145,7 +148,7 @@ function ZEventCard({
   );
 }
 
-const Z_SPACING = 920;
+const Z_SPACING = 900;
 
 export default function ZTimeline() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -154,15 +157,20 @@ export default function ZTimeline() {
     offset: ["start start", "end end"],
   });
 
-  const [cameraZ, setCameraZ] = useState(0);
+  // Spring-smoothed scroll progress for buttery Z-tunnel motion
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 75,
+    damping: 24,
+    mass: 0.45,
+  });
 
+  const [cameraZ, setCameraZ] = useState(0);
   const maxTravel = (TIMELINE.length - 1) * Z_SPACING + 200;
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+  useMotionValueEvent(smoothProgress, "change", (latest) => {
     setCameraZ(latest * maxTravel);
   });
 
-  // Determine closest active milestone
   const activeIndex = Math.min(
     TIMELINE.length - 1,
     Math.max(0, Math.round(cameraZ / Z_SPACING))
@@ -170,14 +178,14 @@ export default function ZTimeline() {
   const activeEntry = TIMELINE[activeIndex];
 
   return (
-    <div ref={containerRef} className="relative h-[520vh] bg-white dark:bg-[#0e0c0d]">
+    <div ref={containerRef} className="relative h-[600vh] bg-white dark:bg-[#0e0c0d]">
       <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-between px-4 sm:px-8 pt-24 pb-8">
         {/* Top HUD */}
         <div className="max-w-7xl w-full mx-auto flex items-center justify-between font-mono text-[11px] text-[#473335]/60 dark:text-[#f5efe6]/60">
           <span>
-            [L.03/05] <span className="mx-2 text-[#473335]/25">————</span> &gt; TIMELINE
+            [L.03/05] <span className="mx-2 text-[#473335]/25 dark:text-white/25">————</span> &gt; TIMELINE
           </span>
-          <span className="hidden sm:inline">Scroll slowly through each milestone</span>
+          <span className="hidden sm:inline">Scroll through each build</span>
         </div>
 
         {/* True 3D CSS Perspective Tunnel */}
@@ -194,12 +202,12 @@ export default function ZTimeline() {
                 style={{
                   transform: `translate3d(0, 0, ${frameZ}px)`,
                 }}
-                className="absolute w-[84%] h-[76%] border border-[#473335]/15 pointer-events-none"
+                className="absolute w-[84%] h-[76%] border border-[#473335]/15 dark:border-white/15 pointer-events-none"
               >
-                <span className="absolute -top-1 -left-1 w-1.5 h-1.5 bg-[#473335]" />
-                <span className="absolute -top-1 -right-1 w-1.5 h-1.5 bg-[#473335]" />
-                <span className="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-[#473335]" />
-                <span className="absolute -bottom-1 -right-1 w-1.5 h-1.5 bg-[#473335]" />
+                <span className="absolute -top-1 -left-1 w-1.5 h-1.5 bg-[#473335] dark:bg-white" />
+                <span className="absolute -top-1 -right-1 w-1.5 h-1.5 bg-[#473335] dark:bg-white" />
+                <span className="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-[#473335] dark:bg-white" />
+                <span className="absolute -bottom-1 -right-1 w-1.5 h-1.5 bg-[#473335] dark:bg-white" />
               </div>
             );
           })}
@@ -214,7 +222,7 @@ export default function ZTimeline() {
             </div>
           </div>
 
-          {/* Floating Tech Stickers in Z-Space */}
+          {/* Scattered Designer Logo Stickers in Z-Space */}
           {STICKERS.map((s) => (
             <StickerBadge key={s.id} spec={s} z={s.zBase + cameraZ} />
           ))}
@@ -231,13 +239,13 @@ export default function ZTimeline() {
         </div>
 
         {/* Bottom HUD Bar */}
-        <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-4 font-mono text-[11px] text-[#473335]/70 border-t border-[#473335]/10 pt-4">
+        <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-4 font-mono text-[11px] text-[#473335]/70 dark:text-[#f5efe6]/70 border-t border-[#473335]/10 dark:border-white/10 pt-4">
           <div className="truncate">
-            <span className="text-[#473335] font-bold">
+            <span className="text-[#473335] dark:text-[#f5efe6] font-bold">
               [{String(activeIndex + 1).padStart(2, "0")}/
               {String(TIMELINE.length).padStart(2, "0")}]
             </span>{" "}
-            <span className="mx-2 text-[#473335]/30">——</span> &gt;{" "}
+            <span className="mx-2 opacity-30">——</span> &gt;{" "}
             <span className="uppercase">{activeEntry.title}</span>
           </div>
 
@@ -248,13 +256,13 @@ export default function ZTimeline() {
                 className={`w-2 h-2 border transition-colors ${
                   i === activeIndex
                     ? "bg-[#B0413E] border-[#B0413E]"
-                    : "border-[#473335]/25"
+                    : "border-[#473335]/25 dark:border-white/25"
                 }`}
               />
             ))}
           </div>
 
-          <div className="shrink-0 font-bold text-[#473335]">
+          <div className="shrink-0 font-bold text-[#473335] dark:text-[#f5efe6]">
             Z -{String(Math.round(cameraZ)).padStart(5, "0")}
           </div>
         </div>

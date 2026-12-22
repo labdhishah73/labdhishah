@@ -273,22 +273,42 @@ export const TIMELINE: TimelineEntry[] = [
   {
     year: "2026",
     period: "September 2026",
-    title: "SAMAY (SIH 2026) & Intervenix",
-    org: "Team Builds",
+    title: "SAMAY: Offline-First MSP Architecture",
+    org: "Smart India Hackathon 2026",
     summary:
-      "Architected an offline-first Ed25519 MSP slot system for SIH26032 and built the 62-feature Random Forest + FastAPI + React pipeline.",
+      "Designed an offline-first MSP procurement slot-booking system with a 14-day authority-split model and Ed25519-signed tokens.",
+    metric: "SIH26032",
+    tags: ["Ed25519", "Offline-First", "Systems"],
+  },
+  {
+    year: "2026",
+    period: "October 2026",
+    title: "Intervenix: Loan Risk Prediction",
+    org: "Full-Stack ML Build",
+    summary:
+      "Built and integrated a 62-feature Random Forest risk classifier served via a role-based FastAPI backend, PostgreSQL, and React.",
     metric: "62 features",
-    tags: ["FastAPI", "Scikit-learn", "Ed25519"],
+    tags: ["FastAPI", "Scikit-learn", "React"],
+  },
+  {
+    year: "2026",
+    period: "October 2026",
+    title: "Algorithm Visualizer & Urban AQI",
+    org: "DSA & Data Science",
+    summary:
+      "Shipped an interactive 10-algorithm sorting & pathfinding visualizer in JS alongside historical AQI trend & health impact modeling.",
+    metric: "10 Algos",
+    tags: ["JavaScript", "Python", "Pandas"],
   },
   {
     year: "2026",
     period: "Nov - Dec 2026",
-    title: "Breadcrumb, DawaiCheck & labdhishah73",
-    org: "CSI R&I · Open Source",
+    title: "Breadcrumb: AI Coding & DSA Tutor",
+    org: "CSI Research & Innovation",
     summary:
-      "Mentoring Breadcrumb (camera + code AI DSA tutor), contributing to DawaiCheck, and shipping end-to-end ML & full-stack builds.",
-    metric: "Active",
-    tags: ["AI Agents", "CV", "Open Source"],
+      "Mentoring Breadcrumb, an AI tutor that follows paper-and-pen dry runs and on-screen code to guide students through DSA without handing over answers.",
+    metric: "Mentoring",
+    tags: ["AI Agents", "CV", "DSA"],
   },
 ];
 
