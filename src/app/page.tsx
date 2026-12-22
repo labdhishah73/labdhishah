@@ -62,7 +62,7 @@ const HOOD_MODES = [
       { title: "Random Forest", sub: "Low / Med / High Risk", icon: BrainCircuit, color: "#B0413E" },
       { title: "FastAPI + React", sub: "RBAC Analyst Dashboard", icon: Server, color: "#FCAA67" },
     ],
-    note: "Powers Intervenix: bridging Scikit-learn inference with role-based web dashboards.",
+    note: "Powers the Loan Risk Prediction Platform: bridging Scikit-learn inference with role-based web dashboards.",
     href: "/work",
   },
 ];
@@ -355,7 +355,7 @@ export default function HomePage() {
                 tag: "WORK",
                 icon: Layers,
                 title: `Projects & Case Studies (${PROJECTS.length})`,
-                desc: "Deep dives into VibePune, Terrain, Intervenix, Breadcrumb, SAMAY, Algorithm Visualizer, and more.",
+                desc: "Deep dives into VibePune, Terrain, Loan Risk Prediction, Breadcrumb, SAMAY, Algorithm Visualizer, and more.",
                 darkCard: false,
               },
               {

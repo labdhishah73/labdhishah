@@ -103,9 +103,9 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/labdhishah73/spp-bias-tapi-godavari",
   },
   {
-    id: "intervenix",
+    id: "loan-risk",
     index: "03",
-    title: "Intervenix: Loan Risk Prediction Platform",
+    title: "Loan Risk Prediction Platform",
     domain: "Full-Stack",
     year: "2026",
     tagline:
@@ -283,7 +283,7 @@ export const TIMELINE: TimelineEntry[] = [
   {
     year: "2026",
     period: "October 2026",
-    title: "Intervenix: Loan Risk Prediction",
+    title: "Loan Risk Prediction Platform",
     org: "Full-Stack ML Build",
     summary:
       "Built and integrated a 62-feature Random Forest risk classifier served via a role-based FastAPI backend, PostgreSQL, and React.",
