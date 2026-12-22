@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, ArrowRight, Copy, Check, Sparkles } from "lucide-react";
+import { Search, Copy, Check } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 interface CommandPaletteProps {
@@ -12,13 +12,13 @@ interface CommandPaletteProps {
 }
 
 const ITEMS = [
-  { id: "home", label: "Go to Home", tag: "page", href: "/" },
-  { id: "work", label: "Go to Work & Case Studies", tag: "page", href: "/work" },
-  { id: "about", label: "Go to About & 3D Timeline", tag: "page", href: "/about" },
-  { id: "lab", label: "Open Interactive Lab", tag: "page", href: "/lab" },
-  { id: "resume", label: "View / Print Resume", tag: "page", href: "/resume" },
-  { id: "contact", label: "Go to Contact", tag: "page", href: "/contact" },
-  { id: "copy-email", label: `Copy Email (${PROFILE.email})`, tag: "action", href: "" },
+  { id: "home", label: "Go to Home", tag: "PAGE", href: "/" },
+  { id: "work", label: "Go to Work & Case Studies", tag: "PAGE", href: "/work" },
+  { id: "about", label: "Go to About & 3D Timeline", tag: "PAGE", href: "/about" },
+  { id: "lab", label: "Open Interactive Lab", tag: "PAGE", href: "/lab" },
+  { id: "resume", label: "View / Download Resume", tag: "PAGE", href: "/resume" },
+  { id: "contact", label: "Go to Contact", tag: "PAGE", href: "/contact" },
+  { id: "copy-email", label: `Copy Email (${PROFILE.email})`, tag: "ACTION", href: "" },
 ];
 
 export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
@@ -83,31 +83,31 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#473335]/35 backdrop-blur-sm flex items-start justify-center pt-[14vh] px-4"
+          className="fixed inset-0 z-[70] bg-black/50 flex items-start justify-center pt-[14vh] px-4"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: -6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: -6 }}
-            transition={{ duration: 0.16 }}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.15 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-white text-[#473335] border border-[#473335]/20 rounded-xl shadow-2xl overflow-hidden"
+            className="w-full max-w-[620px] bg-white dark:bg-[#171415] text-[#473335] dark:text-[#f5efe6] border border-[#473335]/30 dark:border-white/25 overflow-hidden"
           >
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-[#473335]/10 bg-[#fafafa]">
-              <Search className="w-4 h-4 text-[#473335]/60" />
+            <div className="flex items-center gap-3 px-4 py-3 border-b border-[#473335]/15 dark:border-white/15 bg-[#fafafa] dark:bg-[#0e0c0d]">
+              <Search className="w-4 h-4 text-[#B0413E]" />
               <input
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Jump to a page or action..."
-                className="w-full bg-transparent outline-none font-mono text-sm placeholder:text-[#473335]/40"
+                className="w-full bg-transparent outline-none font-mono text-sm placeholder:text-[#473335]/40 dark:placeholder:text-white/40"
               />
-              <kbd className="font-mono text-[10px] px-1.5 py-0.5 border border-[#473335]/20 rounded bg-white">
+              <kbd className="font-mono text-[10px] px-1.5 py-0.5 border border-[#473335]/25 dark:border-white/20 bg-white dark:bg-[#171415]">
                 ESC
               </kbd>
             </div>
 
-            <div className="max-h-72 overflow-y-auto p-2 space-y-1">
+            <div className="max-h-72 overflow-y-auto divide-y divide-[#473335]/10 dark:divide-white/10">
               {filtered.map((item, idx) => {
                 const active = idx === selectedIndex;
                 return (
@@ -116,44 +116,33 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
                     type="button"
                     onMouseEnter={() => setSelectedIndex(idx)}
                     onClick={() => handleSelect(item)}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left font-mono text-xs transition-colors cursor-pointer ${
+                    className={`w-full grid grid-cols-12 items-center px-4 py-3 text-left font-mono text-xs transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#473335] text-white"
-                        : "hover:bg-[#fafafa] text-[#473335]"
+                        ? "bg-[#B0413E] text-white"
+                        : "hover:bg-[#fafafa] dark:hover:bg-white/5"
                     }`}
                   >
-                    <span className="flex items-center gap-2.5">
-                      {item.id === "copy-email" ? (
-                        copied ? (
-                          <Check className="w-3.5 h-3.5 text-[#FCAA67]" />
+                    <span className="col-span-2 text-[10px] opacity-75">
+                      {item.tag}
+                    </span>
+                    <span className="col-span-8 flex items-center gap-2">
+                      {item.id === "copy-email" &&
+                        (copied ? (
+                          <Check className="w-3.5 h-3.5" />
                         ) : (
                           <Copy className="w-3.5 h-3.5" />
-                        )
-                      ) : (
-                        <Sparkles className="w-3.5 h-3.5 text-[#B0413E]" />
-                      )}
+                        ))}
                       <span>{item.label}</span>
                     </span>
-                    <span className="flex items-center gap-2">
-                      <span
-                        className={`text-[10px] uppercase px-1.5 py-0.5 rounded ${
-                          active
-                            ? "bg-white/15 text-white/90"
-                            : "bg-black/5 text-[#473335]/60"
-                        }`}
-                      >
-                        {item.tag}
-                      </span>
-                      <ArrowRight className="w-3 h-3" />
-                    </span>
+                    <span className="col-span-2 text-right">↗</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex items-center justify-between px-4 py-2 border-t border-[#473335]/10 bg-[#fafafa] font-mono text-[10px] text-[#473335]/65">
+            <div className="flex items-center justify-between px-4 py-2 border-t border-[#473335]/15 dark:border-white/15 bg-[#fafafa] dark:bg-[#0e0c0d] font-mono text-[11px] text-[#473335]/65 dark:text-[#f5efe6]/65">
               <span>Psst: try typing &quot;404&quot; or &quot;oreo&quot;</span>
-              <span>Cmd / Ctrl + K</span>
+              <span>⌘ / Ctrl + K</span>
             </div>
           </motion.div>
         </motion.div>

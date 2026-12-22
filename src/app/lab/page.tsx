@@ -399,16 +399,19 @@ export default function LabPage() {
   return (
     <AppShell>
       {/* Header */}
-      <section className="pt-28 pb-14 px-4 sm:px-8 border-b border-[#473335]/10 dark:border-white/10 bg-white dark:bg-[#0e0c0d]">
+      <section className="pt-28 pb-14 px-4 sm:px-8 border-b border-[#473335]/15 dark:border-white/10 bg-white dark:bg-[#0e0c0d] line-grid">
         <div className="max-w-7xl mx-auto space-y-4">
-          <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#473335] text-white inline-block">
-            [L.04/05] · LAB
-          </span>
-          <h1 className="font-sans text-4xl sm:text-6xl font-bold tracking-tight">
+          <div className="flex items-center gap-3 font-mono text-xs uppercase text-[#473335]/75 dark:text-[#f5efe6]/75">
+            <span className="font-bold text-[#473335] dark:text-[#f5efe6]">[L.04/05]</span>
+            <span className="w-6 h-px bg-[#473335]/30 dark:bg-white/30" />
+            <span>&gt; INTERACTIVE LAB</span>
+            <span className="flex-1 h-px bg-[#473335]/15 dark:bg-white/15" />
+          </div>
+          <h1 className="font-sans text-4xl sm:text-6xl font-medium tracking-[-0.05em]">
             Interactive{" "}
             <span className="editorial-italic text-[#B0413E]">Playground</span>.
           </h1>
-          <p className="text-[#473335]/75 dark:text-[#f5efe6]/75 max-w-2xl text-sm sm:text-base">
+          <p className="text-[#473335]/75 dark:text-[#f5efe6]/75 max-w-[60ch] text-sm sm:text-base">
             All 10 algorithms from my Algorithm-Visualizer repository (6 sorting,
             4 pathfinding) plus the VibePune H3 weight simulator.
           </p>
@@ -417,24 +420,24 @@ export default function LabPage() {
 
       {/* Lab Grid */}
       <section className="bg-[#fafafa] dark:bg-[#141112] py-16 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2">
           {/* Algorithm Visualizer (7 cols) */}
-          <div className="lg:col-span-7 bg-white dark:bg-[#171415] border border-[#473335]/15 dark:border-white/15 rounded-xl p-6 sm:p-8 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#473335]/10 dark:border-white/10 pb-4">
+          <div className="lg:col-span-7 bg-white dark:bg-[#171415] border border-[#473335]/20 dark:border-white/15 p-6 sm:p-8 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#473335]/15 dark:border-white/10 pb-4">
               <div>
                 <span className="font-mono text-[11px] text-[#548687] font-bold uppercase">
-                  Experiment 01 · Algorithm-Visualizer
+                  // 001 · Algorithm-Visualizer
                 </span>
-                <h2 className="font-sans text-2xl font-bold mt-0.5">
+                <h2 className="font-sans text-2xl font-medium tracking-[-0.03em] mt-0.5">
                   Sorting &amp; Pathfinding Engine
                 </h2>
               </div>
 
-              <div className="flex rounded-full bg-[#fafafa] dark:bg-[#0e0c0d] border border-[#473335]/15 dark:border-white/15 p-1 font-mono text-xs">
+              <div className="flex bg-[#fafafa] dark:bg-[#0e0c0d] border border-[#473335]/20 dark:border-white/15 p-0.5 font-mono text-xs">
                 <button
                   type="button"
                   onClick={() => setVizTab("sorting")}
-                  className={`px-3.5 py-1 rounded-full cursor-pointer transition-colors ${
+                  className={`px-3.5 py-1.5 cursor-pointer transition-colors ${
                     vizTab === "sorting"
                       ? "bg-[#473335] text-white font-medium"
                       : "text-[#473335] dark:text-[#f5efe6]"
@@ -445,7 +448,7 @@ export default function LabPage() {
                 <button
                   type="button"
                   onClick={() => setVizTab("pathfinding")}
-                  className={`px-3.5 py-1 rounded-full cursor-pointer transition-colors ${
+                  className={`px-3.5 py-1.5 cursor-pointer transition-colors ${
                     vizTab === "pathfinding"
                       ? "bg-[#473335] text-white font-medium"
                       : "text-[#473335] dark:text-[#f5efe6]"
@@ -653,17 +656,17 @@ export default function LabPage() {
           </div>
 
           {/* Experiment 02: VibePune (5 cols) */}
-          <div className="lg:col-span-5 bg-white dark:bg-[#171415] border border-[#473335]/15 dark:border-white/15 rounded-xl p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-[#473335]/10 dark:border-white/10 pb-4">
+          <div className="lg:col-span-5 bg-white dark:bg-[#171415] border border-[#473335]/20 dark:border-white/15 p-6 sm:p-8 space-y-6 dot-grid">
+            <div className="flex items-center justify-between border-b border-[#473335]/15 dark:border-white/10 pb-4">
               <div>
                 <span className="font-mono text-[11px] text-[#B0413E] font-bold uppercase">
-                  Experiment 02 · VibePune
+                  // 002 · VibePune
                 </span>
-                <h2 className="font-sans text-2xl font-bold mt-0.5">
+                <h2 className="font-sans text-2xl font-medium tracking-[-0.03em] mt-0.5">
                   H3 Hex-Grid Weight Simulator
                 </h2>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-[#473335] text-white font-mono text-[10px]">
+              <span className="px-2.5 py-1 bg-[#473335] text-white font-mono text-[10px]">
                 LIVE
               </span>
             </div>

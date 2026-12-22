@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowUpRight, Sun, Moon } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { X, Sun, Moon } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 interface FloatingNavProps {
@@ -52,20 +52,21 @@ export default function FloatingNav({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 py-4 pointer-events-none">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          {/* Segmented Editorial Tab Bar (Desktop) */}
-          <nav className="pointer-events-auto hidden md:flex items-center bg-white/95 dark:bg-[#171415]/95 backdrop-blur-md border border-[#473335]/25 dark:border-white/15 divide-x divide-[#473335]/20 dark:divide-white/15">
+      {/* Hanging Folder-Tab Navigation flush to top viewport edge */}
+      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pointer-events-none">
+        <div className="max-w-7xl mx-auto flex items-start justify-between gap-3">
+          {/* Hanging Segmented Tabs (Desktop) */}
+          <nav className="pointer-events-auto hidden md:flex items-start bg-white dark:bg-[#171415] border-x border-b border-[#473335]/20 dark:border-white/15 divide-x divide-[#473335]/20 dark:divide-white/15">
             {NAV_LINKS.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3.5 py-1.5 font-mono text-[11px] tracking-wider transition-colors ${
+                  className={`px-3.5 font-mono text-[12px] tracking-[0.02em] transition-colors ${
                     active
-                      ? "bg-[#B0413E] text-white font-bold"
-                      : "text-[#473335] dark:text-[#f5efe6] hover:bg-[#fafafa] dark:hover:bg-white/5"
+                      ? "bg-[#B0413E] text-white font-bold pt-2 pb-2.5"
+                      : "text-[#473335] dark:text-[#f5efe6] py-1.5 hover:bg-[#fafafa] dark:hover:bg-white/5"
                   }`}
                 >
                   {active ? `<${item.label}>` : item.label}
@@ -75,30 +76,30 @@ export default function FloatingNav({
           </nav>
 
           {/* Mobile Brand + Menu */}
-          <div className="pointer-events-auto flex md:hidden items-center gap-2">
+          <div className="pointer-events-auto flex md:hidden items-start gap-px">
             <Link
               href="/"
-              className="font-mono text-xs font-bold px-3 py-1.5 bg-white dark:bg-[#171415] border border-[#473335]/25 dark:border-white/20 text-[#473335] dark:text-[#f5efe6]"
+              className="font-mono text-xs font-bold px-3 py-2 bg-white dark:bg-[#171415] border-x border-b border-[#473335]/20 dark:border-white/15 text-[#473335] dark:text-[#f5efe6]"
             >
               {PROFILE.brand}
             </Link>
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="px-3.5 py-1.5 bg-[#473335] text-white font-mono text-xs uppercase cursor-pointer"
+              className="px-3.5 py-2 bg-[#473335] text-white font-mono text-xs uppercase cursor-pointer"
             >
               Menu
             </button>
           </div>
 
-          {/* Right Utility Controls */}
-          <div className="pointer-events-auto flex items-center gap-2">
+          {/* Right Hanging Utility Cells */}
+          <div className="pointer-events-auto flex items-start gap-px bg-[#473335]/20 dark:bg-white/15 border-x border-b border-[#473335]/20 dark:border-white/15">
             <button
               type="button"
               onClick={onToggleDark}
               title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
               aria-label="Toggle dark mode"
-              className="inline-flex items-center justify-center p-2 bg-white/95 dark:bg-[#171415]/95 backdrop-blur-md text-[#473335] dark:text-[#f5efe6] border border-[#473335]/25 dark:border-white/15 hover:border-[#473335] dark:hover:border-white/50 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center px-3 py-2 bg-white dark:bg-[#171415] text-[#473335] dark:text-[#f5efe6] hover:bg-[#473335] hover:text-white dark:hover:bg-white dark:hover:text-[#0e0c0d] transition-colors cursor-pointer"
             >
               {darkMode ? <Sun className="w-3.5 h-3.5 text-[#FCAA67]" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
@@ -107,21 +108,23 @@ export default function FloatingNav({
               type="button"
               onClick={onOpenPalette}
               title="Command Palette (Ctrl+K)"
-              className="hidden sm:inline-flex items-center px-3 py-1.5 bg-white/95 dark:bg-[#171415]/95 backdrop-blur-md text-[#473335] dark:text-[#f5efe6] border border-[#473335]/25 dark:border-white/15 font-mono text-[11px] hover:border-[#473335] dark:hover:border-white/50 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center px-3 py-1.5 bg-white dark:bg-[#171415] text-[#473335] dark:text-[#f5efe6] font-mono text-[12px] tracking-[0.02em] hover:bg-[#473335] hover:text-white dark:hover:bg-white dark:hover:text-[#0e0c0d] transition-colors cursor-pointer"
             >
-              Ctrl K
+              ⌘K
             </button>
 
             <Link
               href="/contact"
-              className={`inline-flex items-center gap-1.5 px-4 py-1.5 font-mono text-[11px] tracking-wider border transition-colors ${
+              className={`group inline-flex items-center gap-1.5 px-4 py-1.5 font-mono text-[12px] tracking-[0.02em] transition-colors ${
                 pathname === "/contact"
-                  ? "bg-[#473335] text-white border-[#473335]"
-                  : "bg-white/95 dark:bg-[#171415]/95 backdrop-blur-md text-[#473335] dark:text-[#f5efe6] border-[#473335]/25 dark:border-white/15 hover:bg-[#473335] hover:text-white"
+                  ? "bg-[#B0413E] text-white pt-2 pb-2.5"
+                  : "bg-white dark:bg-[#171415] text-[#473335] dark:text-[#f5efe6] hover:bg-[#473335] hover:text-white dark:hover:bg-white dark:hover:text-[#0e0c0d]"
               }`}
             >
-              <ArrowUpRight className="w-3 h-3" />
-              CONTACT ME
+              <span>CONTACT</span>
+              <span className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                ↗
+              </span>
             </Link>
           </div>
         </div>
@@ -131,14 +134,14 @@ export default function FloatingNav({
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-50 bg-white dark:bg-[#0e0c0d] text-[#473335] dark:text-[#f5efe6] flex flex-col justify-between p-6 sm:p-12 overflow-y-auto"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-[60] bg-white dark:bg-[#0e0c0d] text-[#473335] dark:text-[#f5efe6] flex flex-col justify-between p-6 sm:p-12 overflow-y-auto"
           >
             <div className="flex items-center justify-between">
-              <span className="font-sans font-bold text-xl">{PROFILE.brand}</span>
+              <span className="font-mono font-bold text-lg">{PROFILE.brand}</span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
@@ -159,9 +162,9 @@ export default function FloatingNav({
                     className="flex items-baseline gap-4 py-3 border-b border-[#473335]/10 dark:border-white/10"
                   >
                     <span className="font-mono text-xs text-[#B0413E] font-bold">
-                      {item.num}
+                      // {item.num}
                     </span>
-                    <span className="font-sans text-3xl font-bold tracking-tight">
+                    <span className="font-mono text-3xl font-bold tracking-tight">
                       {item.label}
                     </span>
                   </Link>
@@ -182,8 +185,7 @@ export default function FloatingNav({
                     rel="noreferrer"
                     className="flex items-center gap-1 text-[#B0413E] font-bold"
                   >
-                    {s.label}
-                    <ArrowUpRight className="w-3 h-3" />
+                    {s.label} ↗
                   </a>
                 ))}
               </div>

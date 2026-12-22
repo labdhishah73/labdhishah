@@ -17,11 +17,11 @@ export default function ResumePage() {
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Back to About
             </Link>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <a
                 href="/Labdhi_Shah_Resume.pdf"
                 download="Labdhi_Shah_Resume.pdf"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B0413E] text-white font-mono text-xs font-medium uppercase hover:bg-[#473335] transition-colors"
+                className="h-11 inline-flex items-center gap-2 px-5 bg-[#B0413E] text-white font-mono text-xs font-medium uppercase hover:bg-[#473335] active:translate-y-px transition-colors"
               >
                 <Download className="w-4 h-4" />
                 Download PDF
@@ -29,7 +29,7 @@ export default function ResumePage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-[#171415] text-[#473335] dark:text-[#f5efe6] border border-[#473335]/20 dark:border-white/20 font-mono text-xs font-medium uppercase hover:border-[#473335] dark:hover:border-white transition-colors cursor-pointer"
+                className="h-11 inline-flex items-center gap-2 px-5 bg-white dark:bg-[#171415] text-[#473335] dark:text-[#f5efe6] border border-[#473335]/25 dark:border-white/20 font-mono text-xs font-medium uppercase hover:border-[#473335] dark:hover:border-white active:translate-y-px transition-colors cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 Print
@@ -37,7 +37,7 @@ export default function ResumePage() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#171415] border border-[#473335]/15 dark:border-white/15 rounded-xl p-8 sm:p-12 space-y-8">
+          <div className="bg-white dark:bg-[#171415] border border-[#473335]/20 dark:border-white/15 p-8 sm:p-12 space-y-8">
             <header className="border-b border-[#473335]/15 dark:border-white/15 pb-6 space-y-2">
               <h1 className="font-sans text-4xl font-bold tracking-tight text-[#473335] dark:text-[#f5efe6]">
                 {PROFILE.name}

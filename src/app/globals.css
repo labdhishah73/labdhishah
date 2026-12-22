@@ -16,12 +16,23 @@
   --terracotta: #B0413E;
   --teal: #548687;
   --sandy: #FCAA67;
+  --cell: 48px;
+  --line-subtle: rgba(71, 51, 53, 0.07);
+  --dot-subtle: rgba(71, 51, 53, 0.16);
 }
 
 html.dark {
   --bg: #0e0c0d;
   --surface: #171415;
   --mocha: #f5efe6;
+  --line-subtle: rgba(245, 239, 230, 0.07);
+  --dot-subtle: rgba(245, 239, 230, 0.16);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --cell: 32px;
+  }
 }
 
 html {
@@ -32,8 +43,35 @@ body {
   background-color: var(--bg);
   color: var(--mocha);
   font-family: var(--font-body);
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+::selection {
+  background: var(--terracotta);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+/* Graph-paper 48px/32px 1px line grid */
+.line-grid {
+  background-image:
+    linear-gradient(to right, var(--line-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-subtle) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+}
+
+/* 8px technical dot grid for canvas areas */
+.dot-grid {
+  background-image: radial-gradient(var(--dot-subtle) 1px, transparent 1px);
+  background-size: 8px 8px;
 }
 
 /* Oreo Cat Mode paw cursor */
@@ -42,7 +80,7 @@ body.oreo-cat-mode * {
   cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><circle cx='14' cy='17' r='6' fill='%23473335' stroke='%23FFFFFF' stroke-width='1.5'/><circle cx='7' cy='10' r='2.7' fill='%23473335' stroke='%23FFFFFF' stroke-width='1.2'/><circle cx='12' cy='7' r='2.7' fill='%23473335' stroke='%23FFFFFF' stroke-width='1.2'/><circle cx='17' cy='7' r='2.7' fill='%23473335' stroke='%23FFFFFF' stroke-width='1.2'/><circle cx='21' cy='11' r='2.7' fill='%23473335' stroke='%23FFFFFF' stroke-width='1.2'/></svg>") 14 14, auto !important;
 }
 
-/* Clean architectural hairline surface */
+/* Sharp 0px architectural hairline surface */
 .hairline-card {
   background-color: #ffffff;
   border: 1px solid rgba(71, 51, 53, 0.16);
@@ -58,6 +96,14 @@ html.dark .hairline-card {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }
 
 @media print {
